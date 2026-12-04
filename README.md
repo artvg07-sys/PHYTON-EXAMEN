@@ -34,6 +34,22 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 
 50 ejercicios E01–E08 resueltos, más ejemplos y retos ASIR. P01 y P02 incorporadas. Pendientes de desarrollar: estructuras combinadas (apartado específico), linter, testing, documentación, debug, ficheros I y II y expresiones regulares. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04–E08 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
 
+## Simulacro de examen modular
+
+[Enunciado y puntuación](examen/enunciado.md) · [main.py](examen/main.py) · [funciones.py](examen/funciones.py) · [listas.py](examen/listas.py) · [Comprobaciones](examen/comprobar.py) · [Solución (consultar al acabar)](examen/solucion/)
+
+Simulacro original de 75 minutos y 10 puntos: inventario de incidencias, búsqueda, filtros opcionales, estadísticas, diccionarios anidados, validación con raise y menú con try/except.
+
+```bash
+python3 examen/main.py
+python3 examen/comprobar.py
+# Solo al terminar:
+python3 examen/comprobar.py --solucion
+python3 examen/solucion/main.py
+```
+
+Las plantillas están incompletas intencionadamente. Las pruebas verifican las siete funciones; el menú debe probarse manualmente.
+
 ## Buscar un ejercicio por su objetivo
 ### Introducción
 - [E01.1 · Variables y tipos](01-introduccion/ejercicios/E01_ejercicio1.py)
