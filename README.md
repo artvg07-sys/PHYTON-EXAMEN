@@ -15,6 +15,8 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 
 - [Funciones I — módulos y funciones existentes](05-funciones-I/teoria/teoria.py)
 
+- [Funciones II — creación de funciones, return y módulos propios](06-funciones-II/teoria/teoria.py)
+
 ## Índice
 | Tema | Apuntes | Ejercicios |
 |---|---|---|
@@ -24,9 +26,10 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 | Listas | [Teoría](03-listas/README.md) | [E04 (8)](03-listas/ejercicios/) |
 | Diccionarios | [Resumen](04-diccionarios/README.md) | [E05 (6)](04-diccionarios/ejercicios/) |
 | Funciones I | [Resumen](05-funciones-I/README.md) | [E06 (4)](05-funciones-I/ejercicios/) |
+| Funciones II | [Resumen](06-funciones-II/README.md) | [E07 (10)](06-funciones-II/ejercicios/) |
 | Repaso | [Preguntas y respuestas](repaso/README.md) | [Simulacro](repaso/simulacro.py) |
 
-35 ejercicios E01–E06 resueltos, más ejemplos y retos ASIR. Pendientes: funciones II, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04, E05 y E06 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
+45 ejercicios E01–E07 resueltos, más ejemplos y retos ASIR. Pendientes: excepciones, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04–E07 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
 
 ## Buscar un ejercicio por su objetivo
 ### Introducción
@@ -81,6 +84,20 @@ Retos: [disco](01-introduccion/ejercicios-extra/02_almacenamiento.py), [CPU/RAM]
 - [E06.4 · Renombrar informe](05-funciones-I/ejercicios/E06_ejercicio4.py)
 
 [Reto inventario de directorio](05-funciones-I/ejercicios-extra/01_inventario_directorio.py) · [Test resuelto](05-funciones-I/repaso.md)
+
+### Funciones II
+- [E07.1 · Información de servidor](06-funciones-II/ejercicios/E07_ejercicio1.py)
+- [E07.2 · Estado Up/Down](06-funciones-II/ejercicios/E07_ejercicio2.py)
+- [E07.3 · Validar puerto](06-funciones-II/ejercicios/E07_ejercicio3.py)
+- [E07.4 · Validar número 1-10](06-funciones-II/ejercicios/E07_ejercicio4.py)
+- [E07.5 · Solicitar número válido](06-funciones-II/ejercicios/E07_ejercicio5.py)
+- [E07.6 · Validar contraseña ficticia](06-funciones-II/ejercicios/E07_ejercicio6.py)
+- [E07.7 · Comprobar IP bloqueada](06-funciones-II/ejercicios/E07_ejercicio7.py)
+- [E07.8 · Convertir lista de puertos](06-funciones-II/ejercicios/E07_ejercicio8.py)
+- [E07.9 · Mostrar servicios](06-funciones-II/ejercicios/E07_ejercicio9.py)
+- [E07.10 · Mostrar servicios y puertos](06-funciones-II/ejercicios/E07_ejercicio10.py)
+
+[Reto monitor modular](06-funciones-II/ejercicios-extra/01_monitor_funciones.py) · [Test resuelto](06-funciones-II/repaso.md)
 
 ## Chuleta de sintaxis
 ### Variables, entrada y salida
@@ -295,6 +312,46 @@ for nombre in os.listdir():
 
 mkdir y rename devuelven None si funcionan; si fallan lanzan una excepción. No ejecutar operaciones de escritura sobre archivos ajenos o de producción. Las rutas /tmp del E06 son de Linux.
 
+### Plantilla: funciones propias
+
+```python
+def puerto_valido(puerto):
+    return 1 <= puerto <= 65535
+
+puerto = int(input("Puerto: "))
+if puerto_valido(puerto):
+    print("Válido")
+else:
+    print("Incorrecto")
+```
+
+```python
+def sumaLista(lista):
+    suma = 0
+    for valor in lista:
+        suma += valor
+    return suma
+
+def media(lista):
+    if not lista:
+        return None
+    return sumaLista(lista) / len(lista)
+
+resultado = media([5, 7, 9])
+print(resultado)  # 7.0
+```
+
+| Necesidad | Sintaxis |
+|---|---|
+| Definir | def nombre(a,b): |
+| Invocar | nombre(10,5) |
+| Parámetro opcional | def nombre(a,b=0): |
+| Argumentos con nombre | nombre(b=5,a=10) |
+| Devolver valor | return resultado |
+| Importar módulo propio | from utiles import media |
+
+print muestra datos; return devuelve un valor reutilizable y termina la función. Sin return explícito devuelve None. Define antes de llamar; coloca return fuera del for si necesitas procesar toda la lista. Las variables locales no se consultan directamente fuera de la función.
+
 ## Errores habituales
 | Error | Causa / solución |
 |---|---|
@@ -318,4 +375,4 @@ mkdir y rename devuelven None si funcionan; si fallan lanzan una excepción. No 
 4. Escribe cálculo y salida; comprueba casos normales y límites.
 5. Ejecuta en VS Code con Run Python File in Terminal o desde terminal: python3 ruta/archivo.py (Linux), python ruta/archivo.py (Windows).
 
-Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: funciones II (def, parámetros y return).
+Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: excepciones.
