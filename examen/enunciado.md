@@ -57,7 +57,7 @@ Pruebas: 101, cerrada -> cambio correcto; 999, abierta -> ValueError; 101, error
 
 Ejemplo válido: 107, PC07, red, 2, Ana, mañana.
 
-## Ejercicio 8 — Integración en main.py (1 punto)
+## Ejercicio 8 — Integración en main.py (1,5 puntos)
 
 Completa las opciones 1 a 7 y conserva la salida con 0. Cada opción debe llamar a su función correspondiente:
 
