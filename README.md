@@ -11,6 +11,8 @@ Material de estudio y consulta durante el examen, según las normas del profesor
 
 Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con el mismo enfoque paso a paso de las sesiones de estudio. Los README de tema y esta chuleta siguen sirviendo para consulta rápida.
 
+- [Diccionarios — explicación completa, ejemplos y resultados](04-diccionarios/teoria/teoria.py)
+
 ## Índice
 | Tema | Apuntes | Ejercicios |
 |---|---|---|
@@ -18,9 +20,10 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 | Selectivas | [Teoría](02-estructuras-control/01-selectivas/README.md) | [E02 (5)](02-estructuras-control/01-selectivas/ejercicios/) |
 | Bucles | [Teoría](02-estructuras-control/02-bucles/README.md) | [E03 (7)](02-estructuras-control/02-bucles/ejercicios/) |
 | Listas | [Teoría](03-listas/README.md) | [E04 (8)](03-listas/ejercicios/) |
+| Diccionarios | [Resumen](04-diccionarios/README.md) | [E05 (6)](04-diccionarios/ejercicios/) |
 | Repaso | [Preguntas y respuestas](repaso/README.md) | [Simulacro](repaso/simulacro.py) |
 
-25 ejercicios E01–E04 resueltos, más ejemplos y retos ASIR. Pendientes: diccionarios, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04 se ha cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
+31 ejercicios E01–E05 resueltos, más ejemplos y retos ASIR. Pendientes: funciones, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04 y E05 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
 
 ## Buscar un ejercicio por su objetivo
 ### Introducción
@@ -57,6 +60,16 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 - [E04.8 · Comprensión](03-listas/ejercicios/E04_ejercicio8.py)
 
 Retos: [disco](01-introduccion/ejercicios-extra/02_almacenamiento.py), [CPU/RAM](02-estructuras-control/01-selectivas/ejercicios-extra/01_monitor_servidor.py), [menú repetitivo](02-estructuras-control/02-bucles/ejercicios-extra/01_menu.py), [monitor con acumulador](02-estructuras-control/02-bucles/ejercicios-extra/02_monitor_varios.py), [monitor con listas](03-listas/ejercicios-extra/01_monitor_lista.py), [test listas](03-listas/repaso.md).
+
+### Diccionarios
+- [E05.1 · Crear diccionario](04-diccionarios/ejercicios/E05_ejercicio1.py)
+- [E05.2 · Consultar elementos](04-diccionarios/ejercicios/E05_ejercicio2.py)
+- [E05.3 · Modificar y añadir](04-diccionarios/ejercicios/E05_ejercicio3.py)
+- [E05.4 · Buscar clave](04-diccionarios/ejercicios/E05_ejercicio4.py)
+- [E05.5 · Recorrer pares](04-diccionarios/ejercicios/E05_ejercicio5.py)
+- [E05.6 · Utilizar get](04-diccionarios/ejercicios/E05_ejercicio6.py)
+
+[Reto inventario](04-diccionarios/ejercicios-extra/01_inventario.py) · [Test diccionarios](04-diccionarios/repaso.md)
 
 ## Chuleta de sintaxis
 ### Variables, entrada y salida
@@ -220,6 +233,34 @@ print(f"Media: {suma / len(notas):.2f}")
 ```
 Supone al menos una nota numérica y ningún fragmento vacío. Alternativa: notas = [float(x) for x in lectura.split(";")]; media = sum(notas)/len(notas).
 
+### Plantilla: diccionarios
+
+```python
+servidor = {"nombre": "SRV01", "ip": "192.168.1.10", "puerto": 22}
+print(servidor["nombre"])
+print(servidor.get("ram", "No disponible"))
+servidor["cpu"] = 85  # Añadir
+servidor.update({"puerto": 443})  # Modificar
+if "ip" in servidor:
+    print(servidor["ip"])
+for clave, valor in servidor.items():
+    print(f"{clave} => {valor}")
+```
+| Necesidad | Código |
+|---|---|
+| Consultar sin KeyError | d.get(clave, defecto) |
+| Buscar clave | clave in d |
+| Buscar valor | valor in d.values() |
+| Recorrer claves | for clave in d: |
+| Recorrer pares | for clave, valor in d.items(): |
+| Añadir/modificar | d[clave] = valor |
+| Actualizar | d.update({"clave": valor}) |
+| Obtener claves y valores | d.keys() / d.values() |
+| Eliminar y devolver | d.pop(clave) |
+| Vaciar | d.clear() |
+
+Las claves son únicas. Las vistas keys(), values() e items() reflejan cambios. No asignes d = d.update(...). get no añade claves.
+
 ## Errores habituales
 | Error | Causa / solución |
 |---|---|
@@ -229,6 +270,7 @@ Supone al menos una nota numérica y ningún fragmento vacío. Alternativa: nota
 | TypeError | Convertir tipos incompatibles |
 | ValueError | Conversión inválida o index/remove inexistente |
 | ZeroDivisionError | Comprobar denominador |
+| KeyError | Comprobar clave con in o consultar mediante get() |
 | IndexError | Comprobar límites y lista vacía |
 | Resultado incorrecto | Probar límites, and/or, orden elif, acumuladores |
 
@@ -239,4 +281,4 @@ Supone al menos una nota numérica y ningún fragmento vacío. Alternativa: nota
 4. Escribe cálculo y salida; comprueba casos normales y límites.
 5. Ejecuta en VS Code con Run Python File in Terminal o desde terminal: python3 ruta/archivo.py (Linux), python ruta/archivo.py (Windows).
 
-Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: diccionarios.
+Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: funciones I.
