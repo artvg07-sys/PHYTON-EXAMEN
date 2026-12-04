@@ -1,5 +1,5 @@
 # Autoevaluación — Diccionarios
-[Volver al tema](README.md)
+[Volver al tema](../README.md)
 
 1. ¿Qué símbolos delimitan un diccionario?
 2. ¿Puede un diccionario tener dos claves iguales?

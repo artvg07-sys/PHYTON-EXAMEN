@@ -1,5 +1,5 @@
 # Autoevaluación: listas
-[Volver a listas](README.md)
+[Volver a listas](../README.md)
 
 1. ¿Cuál es el índice del primer elemento?
 2. ¿Qué devuelve [22,80,443][-1]?

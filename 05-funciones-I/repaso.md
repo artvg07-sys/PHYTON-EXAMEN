@@ -1,5 +1,5 @@
 # Test — Funciones I y módulos
-[Volver al tema](README.md)
+[Volver al tema](../README.md)
 
 | Nº | Pregunta | A | B | C |
 |---|---|---|---|---|

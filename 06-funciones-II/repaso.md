@@ -1,5 +1,5 @@
 # Test resuelto — Funciones II
-[Volver al tema](README.md)
+[Volver al tema](../README.md)
 
 | Nº | Pregunta | A | B | C |
 |---|---|---|---|---|
