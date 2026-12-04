@@ -13,6 +13,8 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 
 - [Diccionarios — explicación completa, ejemplos y resultados](04-diccionarios/teoria/teoria.py)
 
+- [Funciones I — módulos y funciones existentes](05-funciones-I/teoria/teoria.py)
+
 ## Índice
 | Tema | Apuntes | Ejercicios |
 |---|---|---|
@@ -21,9 +23,10 @@ Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con
 | Bucles | [Teoría](02-estructuras-control/02-bucles/README.md) | [E03 (7)](02-estructuras-control/02-bucles/ejercicios/) |
 | Listas | [Teoría](03-listas/README.md) | [E04 (8)](03-listas/ejercicios/) |
 | Diccionarios | [Resumen](04-diccionarios/README.md) | [E05 (6)](04-diccionarios/ejercicios/) |
+| Funciones I | [Resumen](05-funciones-I/README.md) | [E06 (4)](05-funciones-I/ejercicios/) |
 | Repaso | [Preguntas y respuestas](repaso/README.md) | [Simulacro](repaso/simulacro.py) |
 
-31 ejercicios E01–E05 resueltos, más ejemplos y retos ASIR. Pendientes: funciones, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04 y E05 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
+35 ejercicios E01–E06 resueltos, más ejemplos y retos ASIR. Pendientes: funciones II, siguientes temas y prácticas finales. Los enunciados E01–E03 son resúmenes de nuestras sesiones; E04, E05 y E06 se han cotejado con el temario oficial. Cada ejercicio incluye comentarios y pruebas propuestas.
 
 ## Buscar un ejercicio por su objetivo
 ### Introducción
@@ -70,6 +73,14 @@ Retos: [disco](01-introduccion/ejercicios-extra/02_almacenamiento.py), [CPU/RAM]
 - [E05.6 · Utilizar get](04-diccionarios/ejercicios/E05_ejercicio6.py)
 
 [Reto inventario](04-diccionarios/ejercicios-extra/01_inventario.py) · [Test diccionarios](04-diccionarios/repaso.md)
+
+### Funciones I
+- [E06.1 · Directorio actual](05-funciones-I/ejercicios/E06_ejercicio1.py)
+- [E06.2 · Contenido de /tmp](05-funciones-I/ejercicios/E06_ejercicio2.py)
+- [E06.3 · Crear directorio](05-funciones-I/ejercicios/E06_ejercicio3.py)
+- [E06.4 · Renombrar informe](05-funciones-I/ejercicios/E06_ejercicio4.py)
+
+[Reto inventario de directorio](05-funciones-I/ejercicios-extra/01_inventario_directorio.py) · [Test resuelto](05-funciones-I/repaso.md)
 
 ## Chuleta de sintaxis
 ### Variables, entrada y salida
@@ -261,6 +272,29 @@ for clave, valor in servidor.items():
 
 Las claves son únicas. Las vistas keys(), values() e items() reflejan cambios. No asignes d = d.update(...). get no añade claves.
 
+### Plantilla: módulos y funciones (os)
+
+```python
+import os
+print(os.getcwd())  # Ruta de trabajo actual
+for nombre in os.listdir():
+    print(nombre)  # Lista de nombres, no necesariamente ordenada
+```
+
+| Necesidad | Sintaxis |
+|---|---|
+| Directorio actual | os.getcwd() |
+| Listar actual | os.listdir() |
+| Listar otro | os.listdir(ruta) |
+| Crear carpeta | os.mkdir(ruta) |
+| Renombrar | os.rename(origen, destino) |
+| Argumentos con nombre | os.rename(dst=destino, src=origen) |
+| Construir ruta | os.path.join(carpeta, nombre) |
+| Comprobar directorio | os.path.isdir(ruta) |
+| Comprobar archivo | os.path.isfile(ruta) |
+
+mkdir y rename devuelven None si funcionan; si fallan lanzan una excepción. No ejecutar operaciones de escritura sobre archivos ajenos o de producción. Las rutas /tmp del E06 son de Linux.
+
 ## Errores habituales
 | Error | Causa / solución |
 |---|---|
@@ -270,6 +304,9 @@ Las claves son únicas. Las vistas keys(), values() e items() reflejan cambios. 
 | TypeError | Convertir tipos incompatibles |
 | ValueError | Conversión inválida o index/remove inexistente |
 | ZeroDivisionError | Comprobar denominador |
+| FileExistsError | Ya existe el destino o directorio |
+| FileNotFoundError | Origen o directorio padre inexistente |
+| PermissionError | Faltan permisos |
 | KeyError | Comprobar clave con in o consultar mediante get() |
 | IndexError | Comprobar límites y lista vacía |
 | Resultado incorrecto | Probar límites, and/or, orden elif, acumuladores |
@@ -281,4 +318,4 @@ Las claves son únicas. Las vistas keys(), values() e items() reflejan cambios. 
 4. Escribe cálculo y salida; comprueba casos normales y límites.
 5. Ejecuta en VS Code con Run Python File in Terminal o desde terminal: python3 ruta/archivo.py (Linux), python ruta/archivo.py (Windows).
 
-Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: funciones I.
+Cada carpeta contiene apuntes, código comentado y casos de prueba. Los monitores son simulaciones con datos introducidos manualmente. Próximo tema: funciones II (def, parámetros y return).
