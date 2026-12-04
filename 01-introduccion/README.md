@@ -1,6 +1,6 @@
 # 01 · Introducción a Python
 
-**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/README.md)**
+**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/teoria.py)**
 
 [Volver al índice](../README.md) | [Temario de referencia](https://angoies.github.io/zonaPython/Bl.01/01_intro_python/)
 

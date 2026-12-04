@@ -4,12 +4,12 @@ Material de estudio y consulta durante el examen, según las normas del profesor
 
 ## Teoría desarrollada por temas
 
-- [Introducción a Python — explicación completa, ejemplos y resultados](01-introduccion/teoria/README.md)
-- [Estructuras selectivas — explicación completa, ejemplos y resultados](02-estructuras-control/01-selectivas/teoria/README.md)
-- [Bucles — explicación completa, ejemplos y resultados](02-estructuras-control/02-bucles/teoria/README.md)
-- [Listas — explicación completa, ejemplos y resultados](03-listas/teoria/README.md)
+- [Introducción a Python — explicación completa, ejemplos y resultados](01-introduccion/teoria/teoria.py)
+- [Estructuras selectivas — explicación completa, ejemplos y resultados](02-estructuras-control/01-selectivas/teoria/teoria.py)
+- [Bucles — explicación completa, ejemplos y resultados](02-estructuras-control/02-bucles/teoria/teoria.py)
+- [Listas — explicación completa, ejemplos y resultados](03-listas/teoria/teoria.py)
 
-Cada carpeta `teoria/` contiene apuntes extensos, con el mismo enfoque paso a paso de las sesiones de estudio. Los README de tema y esta chuleta siguen sirviendo para consulta rápida.
+Cada carpeta `teoria/` contiene un archivo `teoria.py` con apuntes extensos, con el mismo enfoque paso a paso de las sesiones de estudio. Los README de tema y esta chuleta siguen sirviendo para consulta rápida.
 
 ## Índice
 | Tema | Apuntes | Ejercicios |

@@ -1,6 +1,6 @@
 # 03 · Estructuras repetitivas (bucles)
 
-**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/README.md)**
+**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/teoria.py)**
 [Volver al índice](../../README.md) | [Temario de referencia](https://angoies.github.io/zonaPython/Bl.01/02_intro_python_estructuras_bucles/)
 
 ## 1. Elegir el bucle
