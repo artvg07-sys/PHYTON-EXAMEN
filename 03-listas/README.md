@@ -1,4 +1,6 @@
 # 04 · Listas
+
+**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/README.md)**
 [Índice general](../README.md) · [Teoría de Zona Python](https://angoies.github.io/zonaPython/Bl.01/03_intro_python_datos_listas/) · [E04 oficiales](https://angoies.github.io/zonaPython/Bl.01/ejercicios/04_ejercicios/)
 
 ## 1. Crear, consultar y modificar

@@ -1,5 +1,7 @@
 # 01 · Introducción a Python
 
+**[Abrir la teoría completa, paso a paso, con ejemplos y resultados](teoria/README.md)**
+
 [Volver al índice](../README.md) | [Temario de referencia](https://angoies.github.io/zonaPython/Bl.01/01_intro_python/)
 
 ## 1. Entorno y variables
